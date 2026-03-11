@@ -1,0 +1,119 @@
+# OpenClaw电商多Agent系统配置文件
+
+# Agent配置
+agents:
+  # 店长Agent
+  manager:
+    name: "店长"
+    role: "总协调、任务分配、决策指挥"
+    model: "glm-4.7"
+    temperature: 0.7
+    max_tokens: 2000
+
+  # 美工Agent
+  designer:
+    name: "美工"
+    role: "商品图、Banner、详情页设计"
+    model: "dall-e-3"
+    image_size: "1024x1024"
+    quality: "standard"
+
+  # 文案Agent
+  copywriter:
+    name: "文案"
+    role: "商品文案、推广文案、标题优化"
+    model: "glm-4.7"
+    temperature: 0.8
+    max_tokens: 1500
+
+  # 运营Agent
+  operator:
+    name: "运营"
+    role: "数据分析、策略制定、增长优化"
+    model: "glm-4.7"
+    temperature: 0.5
+    max_tokens: 2000
+
+  # 客服Agent
+  service:
+    name: "客服"
+    role: "自动回复、问题解答、售后处理"
+    model: "glm-4.7"
+    temperature: 0.9
+    max_tokens: 1000
+
+  # 财务Agent
+  finance:
+    name: "财务"
+    role: "收支记录、利润计算、财务报表"
+    model: "glm-4.7"
+    temperature: 0.3
+    max_tokens: 1500
+
+  # 仓储Agent
+  warehouse:
+    name: "仓储"
+    role: "库存管理、补货提醒、发货协调"
+    model: "glm-4.7"
+    temperature: 0.4
+    max_tokens: 1500
+
+# 工作流配置
+workflows:
+  new-product:
+    name: "新品上架"
+    agents: ["manager", "designer", "copywriter", "operator", "warehouse"]
+    parallel: true
+    timeout: 1800  # 30分钟
+
+  promotion:
+    name: "促销活动"
+    agents: ["manager", "operator", "designer", "copywriter"]
+    parallel: false
+    timeout: 86400  # 24小时
+
+  daily-ops:
+    name: "日常运营"
+    agents: ["service", "finance", "warehouse"]
+    parallel: true
+    timeout: 3600  # 1小时
+
+# 平台配置
+platforms:
+  taobao:
+    name: "淘宝"
+    api_url: "https://eco.taobao.com/router/rest"
+    image_size: "800x800"
+    title_length: 60
+
+  jd:
+    name: "京东"
+    api_url: "https://api.jd.com/routerjson"
+    image_size: "800x800"
+    title_length: 30
+
+  pinduoduo:
+    name: "拼多多"
+    api_url: "https://open.pinduoduo.com/api/router"
+    image_size: "500x500"
+    title_length: 30
+
+# 知识库配置
+knowledge:
+  product_db: "data/products.json"
+  customer_db: "data/customers.json"
+  order_db: "data/orders.json"
+  faq_db: "data/faq.json"
+
+# 任务队列配置
+queue:
+  max_concurrent: 5
+  retry_times: 3
+  retry_delay: 5000  # 5秒
+
+# 通知配置
+notifications:
+  task_complete: true
+  error_alert: true
+  daily_report: true
+  report_time: "22:00"  # 每天10点发送日报
