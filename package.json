@@ -1,26 +1,18 @@
 {
   "name": "ecommerce-agents",
-  "version": "1.0.0",
-  "description": "OpenClaw电商多Agent协作系统 - 让个人电商商家拥有一支完整的AI团队",
+  "version": "1.1.0",
+  "description": "OpenClaw 电商多 Agent 人设包：店长调度美工/文案/运营/客服/财务/仓储",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "echo \"Run tests...\" && exit 0",
-    "new-product": "node workflows/new-product.js",
-    "promotion": "node workflows/promotion.js",
-    "create-agent": "node scripts/create-agent.js",
-    "create-workflow": "node scripts/create-workflow.js",
-    "export": "node scripts/export.js"
+    "print-openclaw-add": "node scripts/print-openclaw-add.js"
   },
   "keywords": [
     "openclaw",
     "ai",
     "agents",
     "ecommerce",
-    "电商",
-    "人工智能",
-    "自动化"
+    "电商"
   ],
   "author": "TWO-ICE",
   "license": "MIT",
@@ -32,13 +24,6 @@
     "url": "https://github.com/TWO-ICE/ecommerce-agents/issues"
   },
   "homepage": "https://github.com/TWO-ICE/ecommerce-agents#readme",
-  "dependencies": {
-    "openclaw-sdk": "^1.0.0",
-    "yaml": "^2.3.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.0"
-  },
   "engines": {
     "node": ">=16.0.0"
   }

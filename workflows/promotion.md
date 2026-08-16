@@ -1,5 +1,8 @@
 # 促销活动流程
 
+> 给人看的说明。OpenClaw **不会**执行本文件。
+> 真正派活看 [`agents/manager/AGENTS.md`](../agents/manager/AGENTS.md)（先 spawn 运营，再并行 spawn 美工/文案）。
+
 ## 流程概述
 
 商家提出活动需求，系统自动策划并执行促销活动。

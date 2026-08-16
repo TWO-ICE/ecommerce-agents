@@ -1,5 +1,8 @@
 # 使用指南
 
+> 下文仍是产品愿景。当前可运行路径见 [`md/OPENCLAW.md`](../md/OPENCLAW.md)：安装 OpenClaw → 注册 `agents/*` → 跟店长说话。
+> `npm start`、Web `localhost:3000`、淘宝自动上架 **尚未实现**。
+
 ## 快速开始
 
 ### 1. 安装系统
