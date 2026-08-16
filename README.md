@@ -1,211 +1,59 @@
-# 🏪 OpenClaw 电商多Agent协作系统
+# OpenClaw 电商多 Agent 人设包
 
-> **让个人电商商家拥有一支完整的AI团队**
+> 给个人电商商家准备的 7 人 AI 团队：**店长、美工、文案、运营、客服、财务、仓储**。
+> 运行时是本机 [OpenClaw](https://docs.openclaw.ai) Gateway，本仓库只提供 workspace 与派活规则。
 
-## 🎯 项目简介
+## 怎么跑
 
-这是一个基于OpenClaw框架的多Agent协作系统，专为个人电商商家设计。通过7个专业AI Agent的协作，帮助商家自动完成商品上架、营销推广、客户服务、财务管理等全套电商运营工作。
+本仓库 **不能** `npm start` 出一套电商后台。要先安装 OpenClaw，再把 `agents/*` 注册进去。
 
-## 👥 团队架构
-
-### 核心角色
-
-| 角色 | 职责 | 核心能力 |
-|------|------|----------|
-| **店长** | 总协调、任务分配、决策指挥 | 任务分解、Agent调度、进度监控 |
-| **美工** | 商品图、Banner、详情页设计 | AI绘图、图片编辑、视觉设计 |
-| **文案** | 商品文案、标题、卖点提炼 | 文案创作、关键词优化、AIGC |
-| **运营** | 数据分析、推广策略、竞品分析 | 数据统计、策略规划、营销策划 |
-| **客服** | 客户咨询、售后、订单跟进 | 自动回复、问题解答、情感分析 |
-| **财务** | 收支记录、利润计算、报表 | 记账、算账、报表生成 |
-| **仓储** | 库存管理、补货、发货 | 库存监控、自动补货、预警 |
-
-## 🚀 核心功能
-
-### 1. 新品上架流程
-```
-商家提供商品信息
-  → 店长分析任务
-  → 美工设计商品图
-  → 文案撰写商品文案
-  → 运营制定上架策略
-  → 仓储设置库存
-  → 自动完成上架
-```
-
-### 2. 促销活动策划
-```
-商家提出活动需求
-  → 店长制定活动方案
-  → 运营分析数据
-  → 美工设计活动素材
-  → 文案撰写活动文案
-  → 自动执行活动
-```
-
-### 3. 日常经营管理
-```
-客服自动回复客户
-  → 财务记录每笔订单
-  → 仓储监控库存预警
-  → 运营分析销售数据
-  → 店长生成日报
-```
-
-## 📦 系统架构
-
-```
-ecommerce-agents/
-├── agents/              # Agent配置
-│   ├── manager/        # 店长
-│   ├── designer/       # 美工
-│   ├── copywriter/     # 文案
-│   ├── operator/       # 运营
-│   ├── service/        # 客服
-│   ├── finance/        # 财务
-│   └── warehouse/      # 仓储
-├── workflows/          # 协作流程
-│   ├── new-product.yml      # 新品上架
-│   ├── promotion.yml        # 促销活动
-│   └── daily-ops.yml        # 日常运营
-├── skills/             # 技能库
-│   ├── image-generation.md  # AI绘图
-│   ├── copywriting.md       # 文案创作
-│   └── data-analysis.md     # 数据分析
-├── config/             # 系统配置
-│   ├── agents.yaml           # Agent配置
-│   └── workflows.yaml        # 流程配置
-└── docs/               # 详细文档
-    ├── USER-GUIDE.md         # 使用指南
-    ├── API-DOCS.md           # API文档
-    └── AGENT-COMM.md         # Agent协作机制
-```
-
-## 🔧 技术栈
-
-- **框架**: OpenClaw
-- **AI模型**: GLM-4.7（大语言模型）
-- **图像生成**: DALL-E 3 / Stable Diffusion
-- **数据库**: JSON文件 / 可选PostgreSQL
-- **消息队列**: OpenClaw内置sessions系统
-
-## 📖 快速开始
-
-### 安装
+完整步骤见 [`md/OPENCLAW.md`](md/OPENCLAW.md)。摘要：
 
 ```bash
+npm install -g openclaw@latest
+openclaw onboard --install-daemon
+
 git clone https://github.com/TWO-ICE/ecommerce-agents.git
 cd ecommerce-agents
-npm install
+node scripts/print-openclaw-add.js    # 打印 add 命令和可合并的 JSON5
 ```
 
-### 配置
-
-1. 复制配置文件：
-```bash
-cp config/config.example.yaml config/config.yaml
-```
-
-2. 编辑配置文件，填入你的API密钥
-
-### 启动
+把商家通道 binding 到 `manager`。试跑：
 
 ```bash
-npm start
+openclaw agent --agent manager --message "上架新品：304不锈钢保温杯，商务简约，淘宝，售价80-100，库存500"
 ```
 
-## 💡 使用场景
+店长会按 `AGENTS.md` **spawn** 美工/文案（一次性交付），对客服/财务 **send**（保留会话记忆）。未接平台 API 时，交付物落在各角色 `output/` 和 `data/`，不会真的在淘宝上架。
 
-### 场景1：一键上架新品
+## 团队
 
-```yaml
-商家: "我要上架一个新的保温杯"
-店长: 分析需求，分配任务
-  → 美工: 生成5张商品图
-  → 文案: 撰写商品标题和详情
-  → 运营: 设置价格和促销策略
-  → 仓储: 设置初始库存
-完成: 商品自动上架
+| 角色 | agentId | 协作方式 |
+|------|---------|----------|
+| 店长 | `manager` | 总协调；商家只跟店长说 |
+| 美工 | `designer` | spawn：商品图、Banner |
+| 文案 | `copywriter` | spawn：标题、详情、卖点 |
+| 运营 | `operator` | spawn：定价、活动方案 |
+| 客服 | `service` | send：咨询、售后 |
+| 财务 | `finance` | send + cron：账和日报 |
+| 仓储 | `warehouse` | spawn 设库存；send/cron 管台账 |
+
+派活规则写在 [`agents/manager/AGENTS.md`](agents/manager/AGENTS.md)，不是 YAML 工作流引擎。`workflows/*.md` 给人看。
+
+## 目录
+
+```
+agents/<角色>/     SOUL.md 人格 · AGENTS.md 操作（spawn 只注入这一份）
+data/              共享商品/订单/FAQ
+config/openclaw.json5.example
+md/OPENCLAW.md     安装与 cron
+workflows/         上架 / 促销说明
 ```
 
-### 场景2：智能客服
+## 还没做
 
-```yaml
-客户: "这个杯子能保温多久？"
-客服: 自动识别问题
-  → 查询商品知识库
-  → 生成专业回复
-  → 记录咨询日志
-回复: "这款保温杯采用真空隔热技术，可以保温12小时..."
-```
+淘宝/京东/拼多多 Open API、Web 控制台、真实自动上架。定时任务需在 OpenClaw 里配 cron，见 `md/OPENCLAW.md`。
 
-### 场景3：自动财务报表
+## 许可
 
-```yaml
-财务: 每天晚上10点自动执行
-  → 汇总当日订单
-  → 计算收入支出
-  → 生成利润报表
-  → 发送给店主
-完成: 今日营收¥2,580，利润¥860
-```
-
-## 🎨 特色功能
-
-### 1. 智能任务分配
-店长Agent会根据任务类型和Agent专长，自动分配任务给最合适的Agent。
-
-### 2. 多Agent协作
-支持多个Agent并行工作，大幅提升效率。例如：
-- 美工设计商品图的同时，文案可以撰写商品文案
-- 运营分析数据的同时，客服可以处理客户咨询
-
-### 3. 知识共享
-所有Agent共享商品库、客户库、知识库，确保信息一致。
-
-### 4. 学习优化
-系统会记录每次任务的结果，不断优化Agent的决策。
-
-## 📊 实际案例
-
-### 案例1：女装店铺
-
-**问题**：店主一个人要负责选品、拍照、写文案、上架、客服，忙不过来
-
-**解决方案**：使用本系统
-- 美工Agent自动生成商品图（节省2小时/天）
-- 文案Agent自动撰写商品文案（节省1小时/天）
-- 客服Agent自动回复80%的客户咨询（节省3小时/天）
-
-**效果**：每天节省6小时，销量提升40%
-
-### 案例2：数码配件店
-
-**问题**：商品太多，经常忘记补货，导致缺货
-
-**解决方案**：仓储Agent自动监控库存
-- 库存低于50件时自动预警
-- 根据历史销量预测补货量
-- 一键下单补货
-
-**效果**：缺货率降低90%，资金周转率提升30%
-
-## 🤝 贡献指南
-
-欢迎提交Issue和Pull Request！
-
-## 📄 开源协议
-
-MIT License
-
-## 👨‍💻 作者
-
-TWO-ICE
-
-## 🙏 致谢
-
-感谢OpenClaw团队提供优秀的AI Agent框架！
-
----
-
-**让AI成为你的电商团队，解放你的时间！** 🚀
+MIT License · TWO-ICE

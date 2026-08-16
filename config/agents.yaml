@@ -1,3 +1,6 @@
+# 已不再被 OpenClaw 读取。请用 config/openclaw.json5.example 合并进 ~/.openclaw/openclaw.json。
+# 见 md/OPENCLAW.md
+
 # OpenClaw电商多Agent系统配置文件
 
 # Agent配置

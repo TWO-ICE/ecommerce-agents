@@ -1,0 +1,84 @@
+{
+  // 这是片段，请合并进本机 ~/.openclaw/openclaw.json
+  // 不要整文件覆盖，否则会丢掉你已有的模型和通道配置。
+  //
+  // 1. 把下面所有 __REPO_ROOT__ 换成 git clone 的绝对路径
+  //    或运行：node scripts/print-openclaw-add.js
+  // 2. 商家进线 binding 按你实际通道取消注释
+  // 3. 模型沿用 agents.defaults.model，此处不写死
+
+  agents: {
+    ownership: "explicit",
+    defaults: {
+      skipBootstrap: true,
+      repoRoot: "__REPO_ROOT__",
+      subagents: {
+        delegationMode: "prefer",
+        maxConcurrent: 4,
+        allowAgents: [
+          "designer",
+          "copywriter",
+          "operator",
+          "service",
+          "finance",
+          "warehouse",
+        ],
+      },
+    },
+    entries: {
+      manager: {
+        default: true,
+        workspace: "__REPO_ROOT__/agents/manager",
+        identity: { name: "店长", emoji: "🏪" },
+        subagents: {
+          allowAgents: [
+            "designer",
+            "copywriter",
+            "operator",
+            "service",
+            "finance",
+            "warehouse",
+          ],
+        },
+        tools: {
+          profile: "coding",
+        },
+      },
+      designer: {
+        workspace: "__REPO_ROOT__/agents/designer",
+        identity: { name: "美工", emoji: "🎨" },
+        tools: { profile: "coding" },
+      },
+      copywriter: {
+        workspace: "__REPO_ROOT__/agents/copywriter",
+        identity: { name: "文案", emoji: "✍️" },
+        tools: { profile: "coding" },
+      },
+      operator: {
+        workspace: "__REPO_ROOT__/agents/operator",
+        identity: { name: "运营", emoji: "📈" },
+        tools: { profile: "coding" },
+      },
+      service: {
+        workspace: "__REPO_ROOT__/agents/service",
+        identity: { name: "客服", emoji: "💬" },
+        tools: { profile: "coding" },
+      },
+      finance: {
+        workspace: "__REPO_ROOT__/agents/finance",
+        identity: { name: "财务", emoji: "💰" },
+        tools: { profile: "coding" },
+      },
+      warehouse: {
+        workspace: "__REPO_ROOT__/agents/warehouse",
+        identity: { name: "仓储", emoji: "📦" },
+        tools: { profile: "coding" },
+      },
+    },
+  },
+
+  bindings: [
+    // { agentId: "manager", match: { channel: "whatsapp" } },
+    // { agentId: "manager", match: { channel: "telegram" } },
+  ],
+}

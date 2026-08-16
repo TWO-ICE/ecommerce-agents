@@ -1,5 +1,8 @@
 # 新品上架流程
 
+> 给人看的说明。OpenClaw **不会**执行本文件。
+> 真正派活看 [`agents/manager/AGENTS.md`](../agents/manager/AGENTS.md)（spawn 美工/文案，再 spawn 运营/仓储）。
+
 ## 流程概述
 
 商家提供商品信息，系统自动完成从商品图设计到上架的全流程。
